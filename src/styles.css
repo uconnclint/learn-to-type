@@ -1,0 +1,920 @@
+:root {
+  color-scheme: light;
+  --bg: #f6f3ea;
+  --surface: #fffdf5;
+  --surface-strong: #ffffff;
+  --ink: #182028;
+  --muted: #5f6a72;
+  --line: #d9d2c1;
+  --shadow: 0 18px 50px rgba(31, 37, 43, 0.14);
+  --focus: #0f6b7a;
+  --success: #2c8a59;
+  --warning: #b85b19;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.1)),
+    radial-gradient(circle at top left, rgba(42, 157, 143, 0.18), transparent 34rem),
+    radial-gradient(circle at top right, rgba(214, 106, 47, 0.16), transparent 30rem),
+    var(--bg);
+  color: var(--ink);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.app-shell {
+  min-height: 100vh;
+  padding: 18px;
+}
+
+.play-surface {
+  min-height: calc(100vh - 36px);
+  border: 1px solid rgba(24, 32, 40, 0.12);
+  background: rgba(255, 253, 245, 0.84);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.top-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.68);
+}
+
+.brand-mark,
+.panel-heading,
+.top-actions,
+.feedback-row,
+.modal-actions {
+  display: flex;
+  align-items: center;
+}
+
+.brand-mark {
+  gap: 12px;
+}
+
+.brand-mark p,
+.brand-mark span {
+  margin: 0;
+}
+
+.brand-mark p {
+  font-weight: 900;
+}
+
+.brand-mark span,
+.eyebrow,
+.field-label,
+.stat span,
+.lesson-card span,
+.lesson-card small,
+.finger-row span,
+.routine-list span {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.brand-pet {
+  width: 38px;
+  height: 34px;
+  background: url("./assets/pets/pip-left-pinky.png") center / contain no-repeat;
+  filter: drop-shadow(0 2px 2px rgba(24, 32, 40, 0.18));
+}
+
+.top-actions {
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.game-layout {
+  display: grid;
+  grid-template-columns: minmax(230px, 280px) minmax(460px, 1fr) minmax(220px, 280px);
+  gap: 16px;
+  padding: 16px;
+}
+
+.left-rail,
+.right-rail {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+
+.panel,
+.habitat-stage,
+.modal-card,
+.checklist-card,
+.printable-support,
+.history-card {
+  border: 1px solid rgba(24, 32, 40, 0.12);
+  background: var(--surface-strong);
+}
+
+.panel,
+.habitat-stage {
+  border-radius: 8px;
+}
+
+.panel {
+  padding: 14px;
+}
+
+.panel-heading {
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.panel-heading h2 {
+  margin: 0;
+  font-size: 0.96rem;
+}
+
+.field-label {
+  display: grid;
+  gap: 6px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+input,
+select {
+  min-height: 40px;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  padding: 0 10px;
+}
+
+input:focus,
+select:focus,
+button:focus-visible {
+  outline: 3px solid rgba(15, 107, 122, 0.28);
+  outline-offset: 2px;
+}
+
+.new-profile {
+  display: grid;
+  gap: 10px;
+}
+
+.pet-picker {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pet-choice {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-height: 72px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfaf4;
+  color: var(--ink);
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.pet-choice.active {
+  border-color: var(--pet-color);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--pet-color), transparent 62%);
+}
+
+.primary-button,
+.secondary-button,
+.icon-text-button,
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-weight: 900;
+}
+
+.primary-button {
+  width: 100%;
+  background: #182028;
+  color: #fff;
+  padding: 0 14px;
+}
+
+.secondary-button,
+.icon-text-button {
+  background: #fff;
+  border-color: var(--line);
+  color: var(--ink);
+  padding: 0 12px;
+}
+
+.icon-text-button.active {
+  border-color: #0f6b7a;
+  background: #ecfbfb;
+  color: #0f5662;
+}
+
+.text-button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  min-height: 34px;
+  font-size: 0.8rem;
+  padding: 0;
+}
+
+.lesson-list {
+  display: grid;
+  gap: 8px;
+}
+
+.lesson-card {
+  display: grid;
+  gap: 3px;
+  width: 100%;
+  min-height: 74px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfaf4;
+  color: var(--ink);
+  padding: 10px;
+  text-align: left;
+}
+
+.lesson-card.active {
+  border-color: #0f6b7a;
+  background: #ecfbfb;
+}
+
+.lesson-card strong {
+  font-size: 0.94rem;
+}
+
+.habitat-stage {
+  position: relative;
+  min-height: 720px;
+  padding: 18px;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.9)),
+    url("./assets/scenes/keyboard-habitat-backdrop.jpg") center / cover no-repeat;
+}
+
+.habitat-stage > * {
+  position: relative;
+  z-index: 1;
+}
+
+.mission-hud {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+
+.mission-hud h1,
+.teacher-hero h1 {
+  margin: 2px 0 5px;
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  line-height: 1.02;
+}
+
+.mission-hud p,
+.teacher-hero p,
+.pet-focus p,
+.modal-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+.mission-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(72px, 1fr));
+  gap: 8px;
+}
+
+.stat {
+  min-width: 76px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  padding: 9px 10px;
+}
+
+.stat strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 1.1rem;
+}
+
+.pet-focus {
+  display: grid;
+  grid-template-columns: auto 1fr minmax(86px, auto);
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  border: 1px solid color-mix(in srgb, var(--pet-color), #fff 62%);
+  border-radius: 8px;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--pet-color), #fff 78%), #fff 42%),
+    #fff;
+}
+
+.finger-pill {
+  display: inline-block;
+  margin-bottom: 5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--pet-color), #fff 72%);
+  color: var(--pet-ink);
+  font-weight: 900;
+  padding: 4px 9px;
+}
+
+.target-key {
+  display: grid;
+  place-items: center;
+  min-width: 88px;
+  min-height: 76px;
+  border: 2px solid var(--pet-ink);
+  border-radius: 8px;
+  background: var(--pet-color);
+  color: #fff;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 1000;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+}
+
+.keyboard-habitat {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  margin: 18px 0 14px;
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.58)),
+    #e8e0cc;
+  padding: 14px;
+  isolation: isolate;
+}
+
+.key-row {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+}
+
+.hand-guide {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 10px;
+  width: min(94%, 880px);
+  height: calc(100% - 18px);
+  min-height: 210px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  opacity: 0.74;
+}
+
+.hand-guide__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0.5;
+  filter: saturate(0.92) drop-shadow(0 12px 12px rgba(70, 56, 42, 0.14));
+}
+
+.guide-marker {
+  position: absolute;
+  z-index: 2;
+  border: 3px solid color-mix(in srgb, var(--guide-ink), transparent 12%);
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 50% 22%, rgba(255, 255, 255, 0.52), transparent 36%),
+    color-mix(in srgb, var(--guide-color), transparent 30%);
+  box-shadow:
+    0 0 0 7px color-mix(in srgb, var(--guide-color), transparent 76%),
+    0 8px 14px rgba(24, 32, 40, 0.14);
+  transform: translate(-50%, -50%) rotate(var(--marker-rotate));
+  mix-blend-mode: multiply;
+  opacity: 0.78;
+  transition:
+    left 160ms ease,
+    top 160ms ease,
+    width 160ms ease,
+    height 160ms ease,
+    transform 160ms ease;
+}
+
+.guide-marker.thumbs {
+  border-radius: 18px;
+}
+
+.row-1 {
+  padding-left: 24px;
+}
+
+.row-2 {
+  padding-left: 50px;
+}
+
+.key-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(40px, 5.25vw, 66px);
+  aspect-ratio: 1;
+  border: 2px solid color-mix(in srgb, var(--key-ink), #fff 72%);
+  border-radius: 8px;
+  background-color: color-mix(in srgb, var(--key-color), #fff 22%);
+  color: #fff;
+  font-size: clamp(0.98rem, 2vw, 1.28rem);
+  font-weight: 1000;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+  transform: translateZ(0);
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease,
+    border-color 150ms ease;
+}
+
+.large-keys .key-tile {
+  width: clamp(48px, 6vw, 78px);
+}
+
+.key-tile span {
+  z-index: 1;
+}
+
+.key-tile small {
+  position: absolute;
+  bottom: 4px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.56rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.space-key {
+  width: min(54vw, 420px);
+  aspect-ratio: 8 / 1;
+}
+
+.home-key {
+  box-shadow: inset 0 -7px rgba(0, 0, 0, 0.14);
+}
+
+.key-tile.expected {
+  border-color: #182028;
+  box-shadow:
+    0 0 0 5px rgba(255, 255, 255, 0.8),
+    0 0 0 9px color-mix(in srgb, var(--key-color), transparent 48%),
+    0 14px 26px rgba(0, 0, 0, 0.16);
+  transform: translateY(-5px) scale(1.04);
+}
+
+.key-tile.traveling {
+  animation: hop-home 460ms ease;
+}
+
+.key-tile.last-key:not(.expected) {
+  filter: saturate(0.82) brightness(0.95);
+}
+
+.pattern-dots {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.35) 0 2px, transparent 2px);
+  background-size: 12px 12px;
+}
+
+.pattern-stripes {
+  background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.32) 0 6px, transparent 6px 13px);
+}
+
+.pattern-rings {
+  background-image: radial-gradient(circle, transparent 0 8px, rgba(255, 255, 255, 0.28) 9px 11px, transparent 12px);
+  background-size: 22px 22px;
+}
+
+.pattern-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.26) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.26) 1px, transparent 1px);
+  background-size: 13px 13px;
+}
+
+.pattern-waves {
+  background-image: repeating-radial-gradient(ellipse at 0 0, rgba(255, 255, 255, 0.28) 0 3px, transparent 4px 12px);
+}
+
+.pattern-sprinkles {
+  background-image:
+    radial-gradient(circle at 22% 35%, rgba(255, 255, 255, 0.38) 0 2px, transparent 3px),
+    radial-gradient(circle at 72% 64%, rgba(255, 255, 255, 0.34) 0 2px, transparent 3px);
+  background-size: 18px 18px;
+}
+
+.pattern-checks {
+  background-image:
+    linear-gradient(45deg, rgba(255, 255, 255, 0.22) 25%, transparent 25% 75%, rgba(255, 255, 255, 0.22) 75%),
+    linear-gradient(45deg, rgba(255, 255, 255, 0.22) 25%, transparent 25% 75%, rgba(255, 255, 255, 0.22) 75%);
+  background-position:
+    0 0,
+    8px 8px;
+  background-size: 16px 16px;
+}
+
+.pattern-stars {
+  background-image:
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.34) 0 2px, transparent 3px),
+    radial-gradient(circle at 70% 70%, rgba(255, 255, 255, 0.26) 0 1px, transparent 2px);
+  background-size: 16px 16px;
+}
+
+.pet-sprite {
+  width: 44px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  filter: drop-shadow(0 3px 3px rgba(24, 32, 40, 0.22));
+}
+
+.pet-sprite.large {
+  width: 74px;
+  height: 62px;
+}
+
+.pet-sprite img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.feedback-row {
+  gap: 9px;
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  padding: 10px 12px;
+  font-weight: 800;
+}
+
+.progress-track {
+  height: 12px;
+  margin-top: 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #ddd5c5;
+}
+
+.progress-track div {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #2a9d8f, #4b78d8, #e8a12c);
+  transition: width 180ms ease;
+}
+
+.modal-card {
+  position: absolute;
+  inset: auto 24px 24px 24px;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  max-width: 520px;
+  margin: 0 auto;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  padding: 18px;
+  text-align: center;
+  z-index: 4;
+}
+
+.modal-card h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.modal-icon {
+  display: grid;
+  place-items: center;
+  width: 82px;
+  height: 82px;
+  border-radius: 999px;
+  background: #ecfbfb;
+  color: #0f6b7a;
+  overflow: visible;
+}
+
+.badge-art {
+  width: 92px;
+  height: 92px;
+  object-fit: contain;
+  filter: drop-shadow(0 7px 12px rgba(24, 32, 40, 0.18));
+}
+
+.modal-actions {
+  gap: 10px;
+  width: 100%;
+  justify-content: center;
+}
+
+.modal-actions .primary-button,
+.modal-actions .secondary-button,
+.self-check .primary-button {
+  width: auto;
+  min-width: 132px;
+}
+
+.routine-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.routine-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 38px;
+  border-bottom: 1px solid rgba(217, 210, 193, 0.7);
+}
+
+.routine-list li:last-child {
+  border-bottom: 0;
+}
+
+.routine-list strong {
+  text-align: right;
+}
+
+.finger-list {
+  display: grid;
+  gap: 9px;
+}
+
+.finger-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 9px;
+}
+
+.finger-row strong,
+.finger-row span {
+  display: block;
+}
+
+.teacher-tools {
+  display: grid;
+  gap: 14px;
+}
+
+.teacher-hero {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.checklist-card,
+.printable-support,
+.history-card {
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 800;
+}
+
+.check-row input {
+  width: 22px;
+  min-height: 22px;
+  accent-color: #0f6b7a;
+}
+
+.check-row:last-of-type {
+  border-bottom: 0;
+  margin-bottom: 12px;
+}
+
+.printable-support h2,
+.history-card h2 {
+  margin: 0 0 12px;
+}
+
+.sticker-guide {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sticker-guide > div,
+.history-card > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfaf4;
+  padding: 8px;
+}
+
+@keyframes hop-home {
+  0% {
+    transform: translateY(-5px) scale(1.04);
+  }
+  45% {
+    transform: translateY(-15px) rotate(-2deg) scale(1.08);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+@media (max-width: 1180px) {
+  .game-layout {
+    grid-template-columns: minmax(220px, 280px) minmax(420px, 1fr);
+  }
+
+  .right-rail {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 820px) {
+  .app-shell {
+    padding: 8px;
+  }
+
+  .play-surface {
+    min-height: calc(100vh - 16px);
+  }
+
+  .top-strip,
+  .mission-hud,
+  .teacher-hero {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .top-actions {
+    justify-content: stretch;
+  }
+
+  .top-actions button {
+    flex: 1;
+  }
+
+  .game-layout {
+    grid-template-columns: 1fr;
+    padding: 10px;
+  }
+
+  .right-rail {
+    grid-template-columns: 1fr;
+  }
+
+  .habitat-stage {
+    min-height: 660px;
+    padding: 12px;
+  }
+
+  .mission-stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .pet-focus {
+    grid-template-columns: auto 1fr;
+  }
+
+  .target-key {
+    grid-column: 1 / -1;
+    min-height: 58px;
+  }
+
+  .keyboard-habitat {
+    overflow-x: auto;
+    justify-content: start;
+  }
+
+  .key-row {
+    min-width: 560px;
+  }
+
+  .space-key {
+    width: 320px;
+  }
+
+  .modal-card {
+    inset: auto 12px 12px;
+  }
+
+  .sticker-guide {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .top-strip,
+  .left-rail,
+  .right-rail,
+  .teacher-hero .icon-text-button,
+  .checklist-card,
+  .history-card {
+    display: none !important;
+  }
+
+  .app-shell,
+  .play-surface,
+  .game-layout,
+  .habitat-stage {
+    display: block;
+    min-height: auto;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: #fff;
+  }
+
+  .printable-support {
+    border: 0;
+  }
+
+  .key-tile {
+    color: #000;
+    text-shadow: none;
+    border-color: #000;
+  }
+}
